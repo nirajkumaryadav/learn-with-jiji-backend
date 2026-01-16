@@ -1,14 +1,8 @@
-/**
- * Error Handling Middleware
- * Centralized error handling for the application
- */
 
 const { sendError } = require('../utils/responseHelper');
 const { AppError } = require('../utils/errors');
 
-/**
- * Global error handler middleware
- */
+
 const errorHandler = (err, req, res, next) => {
   console.error('Error:', {
     message: err.message,
@@ -16,7 +10,6 @@ const errorHandler = (err, req, res, next) => {
     code: err.code
   });
 
-  // Handle operational errors (expected errors)
   if (err instanceof AppError) {
     return sendError(
       res,
@@ -27,7 +20,6 @@ const errorHandler = (err, req, res, next) => {
     );
   }
 
-  // Handle validation errors from express-validator
   if (err.array && typeof err.array === 'function') {
     return sendError(
       res,
@@ -38,7 +30,6 @@ const errorHandler = (err, req, res, next) => {
     );
   }
 
-  // Handle JSON parsing errors
   if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
     return sendError(
       res,
@@ -48,7 +39,6 @@ const errorHandler = (err, req, res, next) => {
     );
   }
 
-  // Handle Supabase errors
   if (err.code && err.code.startsWith('PGRST')) {
     return sendError(
       res,
@@ -58,7 +48,6 @@ const errorHandler = (err, req, res, next) => {
     );
   }
 
-  // Default error response for unexpected errors
   const statusCode = err.statusCode || 500;
   const message = process.env.NODE_ENV === 'production'
     ? 'An unexpected error occurred'
@@ -72,9 +61,7 @@ const errorHandler = (err, req, res, next) => {
   );
 };
 
-/**
- * 404 Not Found handler
- */
+
 const notFoundHandler = (req, res) => {
   return sendError(
     res,

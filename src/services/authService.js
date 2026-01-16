@@ -1,7 +1,4 @@
-/**
- * Authentication Service
- * Handles Supabase Auth operations
- */
+
 
 const { supabase, supabaseAdmin } = require('../config/supabase');
 

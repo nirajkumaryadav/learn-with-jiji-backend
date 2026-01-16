@@ -1,8 +1,3 @@
-/**
- * Learn with Jiji - Backend Server
- * Main entry point for the Express application
- */
-
 require('dotenv').config();
 
 const express = require('express');
@@ -13,7 +8,6 @@ const morgan = require('morgan');
 const routes = require('./routes');
 const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
 
-// Initialize Express app
 const app = express();
 const PORT = process.env.PORT || 3000;
 

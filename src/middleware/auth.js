@@ -1,7 +1,3 @@
-/**
- * Authentication Middleware
- * Handles JWT token validation and user authentication
- */
 
 const authService = require('../services/authService');
 const { AuthenticationError } = require('../utils/errors');
@@ -18,7 +14,6 @@ const authenticate = (required = true) => {
     try {
       const authHeader = req.headers.authorization;
       
-      // Check for Bearer token
       if (!authHeader || !authHeader.startsWith('Bearer ')) {
         if (required) {
           return sendError(
@@ -28,14 +23,12 @@ const authenticate = (required = true) => {
             'AUTHENTICATION_REQUIRED'
           );
         }
-        // If auth is optional, continue without user
         req.user = null;
         return next();
       }
 
-      const token = authHeader.substring(7); // Remove 'Bearer ' prefix
+      const token = authHeader.substring(7);
 
-      // Verify token with Supabase
       const user = await authService.verifyToken(token);
 
       if (!user) {
@@ -51,7 +44,6 @@ const authenticate = (required = true) => {
         return next();
       }
 
-      // Attach user to request object
       req.user = user;
       req.userId = user.id;
       
@@ -68,16 +60,9 @@ const authenticate = (required = true) => {
   };
 };
 
-/**
- * Middleware that makes authentication optional
- * Populates req.user if valid token is provided, but doesn't reject if missing
- */
+
 const optionalAuth = authenticate(false);
 
-/**
- * Middleware that requires authentication
- * Rejects requests without valid token
- */
 const requireAuth = authenticate(true);
 
 module.exports = {

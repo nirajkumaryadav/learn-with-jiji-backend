@@ -1,7 +1,3 @@
-/**
- * Authentication Routes
- * Handles user signup, signin, and signout
- */
 
 const express = require('express');
 const router = express.Router();
@@ -12,9 +8,7 @@ const { requireAuth } = require('../middleware/auth');
 const { validate } = require('../middleware/validation');
 const { sendSuccess, sendError } = require('../utils/responseHelper');
 
-/**
- * Validation rules for signup/signin
- */
+
 const authValidation = [
   body('email')
     .exists({ checkFalsy: true })
@@ -30,10 +24,7 @@ const authValidation = [
     .withMessage('Password must be at least 6 characters')
 ];
 
-/**
- * POST /api/auth/signup
- * Register a new user
- */
+
 router.post(
   '/signup',
   authValidation,
@@ -83,10 +74,6 @@ router.post(
   }
 );
 
-/**
- * POST /api/auth/signin
- * Authenticate an existing user
- */
 router.post(
   '/signin',
   authValidation,
@@ -127,10 +114,7 @@ router.post(
   }
 );
 
-/**
- * POST /api/auth/signout
- * Sign out the current user
- */
+
 router.post(
   '/signout',
   requireAuth,
@@ -158,10 +142,7 @@ router.post(
   }
 );
 
-/**
- * GET /api/auth/me
- * Get current user profile
- */
+
 router.get(
   '/me',
   requireAuth,

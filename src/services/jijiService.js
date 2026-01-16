@@ -1,15 +1,9 @@
-/**
- * Jiji Service
- * Handles the core logic for processing queries and generating responses
- */
+
 
 const { supabase, supabaseAdmin } = require('../config/supabase');
 const { RESOURCE_TYPES } = require('../config/constants');
 
-/**
- * Mocked AI responses for common topics
- * In production, this would be replaced with actual AI integration
- */
+
 const MOCKED_RESPONSES = {
   rag: {
     text: `**Retrieval-Augmented Generation (RAG)** combines search with large language models to improve the accuracy of generated answers by providing relevant information from external data sources.
@@ -76,9 +70,6 @@ RAG is particularly useful for enterprise applications where accuracy and up-to-
   }
 };
 
-/**
- * Default response when no specific match is found
- */
 const DEFAULT_RESPONSE = {
   text: `I understand you're asking about that topic. While I'm still learning about this specific subject, I can help you explore related AI and machine learning concepts.
 

@@ -2,35 +2,37 @@
 
 An AI-powered learning companion backend service built for VeidaLabs. This service powers Jiji's search and respond flow, providing structured learning content responses.
 
-![Jiji AI Learning Companion](https://via.placeholder.com/600x300?text=Learn+with+Jiji)
-
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - npm or yarn
 - Supabase account ([supabase.com](https://supabase.com))
 
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone <repository-url>
    cd learn-with-jiji-backend
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Configure environment variables**
+
    ```bash
    cp .env.example .env
    ```
-   
+
    Edit `.env` and add your Supabase credentials:
+
    ```env
    SUPABASE_URL=https://your-project-id.supabase.co
    SUPABASE_ANON_KEY=your-anon-key-here
@@ -40,21 +42,24 @@ An AI-powered learning companion backend service built for VeidaLabs. This servi
    ```
 
 4. **Set up Supabase database**
+
    - Go to your Supabase project dashboard
    - Navigate to SQL Editor
    - Run the schema from `supabase/schema.sql`
 
 5. **Create Storage bucket**
+
    - In Supabase Dashboard, go to Storage
    - Create a bucket named `resources`
    - Set it to public
    - Upload sample PPT and video files
 
 6. **Start the server**
+
    ```bash
    # Development mode (with hot reload)
    npm run dev
-   
+
    # Production mode
    npm start
    ```
@@ -63,7 +68,7 @@ The server will start on `http://localhost:3000`
 
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Main Endpoint: Ask Jiji
 
@@ -72,6 +77,7 @@ The server will start on `http://localhost:3000`
 Query Jiji for learning content.
 
 #### Request
+
 ```json
 {
   "query": "Explain RAG",
@@ -80,6 +86,7 @@ Query Jiji for learning content.
 ```
 
 #### Response
+
 ```json
 {
   "success": true,
@@ -123,6 +130,7 @@ Query Jiji for learning content.
 ```
 
 #### Headers
+
 - `Authorization: Bearer <token>` (optional - for personalized queries)
 
 ---
@@ -130,6 +138,7 @@ Query Jiji for learning content.
 ### Authentication Endpoints
 
 **`POST /api/auth/signup`** - Register new user
+
 ```json
 {
   "email": "user@example.com",
@@ -139,6 +148,7 @@ Query Jiji for learning content.
 ```
 
 **`POST /api/auth/signin`** - Sign in existing user
+
 ```json
 {
   "email": "user@example.com",
@@ -157,6 +167,7 @@ Query Jiji for learning content.
 **`GET /api/resources/:resourceId`** - Get a specific resource
 
 **`POST /api/queries/:queryId/feedback`** - Submit feedback (requires auth)
+
 ```json
 {
   "rating": 5
@@ -167,7 +178,7 @@ Query Jiji for learning content.
 
 ---
 
-## 🔐 Authentication & Row Level Security (RLS)
+## Authentication & Row Level Security (RLS)
 
 ### How Authentication Works
 
@@ -177,6 +188,7 @@ Query Jiji for learning content.
 4. **Optional Auth**: The `/api/ask-jiji` endpoint works for both authenticated and anonymous users
 
 ### Authentication Flow
+
 ```
 User → POST /api/auth/signin → Receive JWT token
 User → POST /api/ask-jiji (with Bearer token) → Personalized response
@@ -187,29 +199,33 @@ User → POST /api/ask-jiji (with Bearer token) → Personalized response
 RLS is enabled on all tables to ensure data security at the database level:
 
 #### Profiles Table
-| Policy | Description |
-|--------|-------------|
-| `Users can view own profile` | Users can only SELECT their own profile |
+
+| Policy                         | Description                             |
+| ------------------------------ | --------------------------------------- |
+| `Users can view own profile`   | Users can only SELECT their own profile |
 | `Users can update own profile` | Users can only UPDATE their own profile |
-| `Enable insert for auth users` | New profiles created on signup |
+| `Enable insert for auth users` | New profiles created on signup          |
 
 #### Resources Table
-| Policy | Description |
-|--------|-------------|
-| `Anyone can view public resources` | Public resources visible to all authenticated users |
-| `Users can view own resources` | Users can view resources they created |
-| `Users can update own resources` | Only creators can modify resources |
-| `Users can delete own resources` | Only creators can delete resources |
-| `Authenticated users can create resources` | Any authenticated user can add resources |
+
+| Policy                                     | Description                                         |
+| ------------------------------------------ | --------------------------------------------------- |
+| `Anyone can view public resources`         | Public resources visible to all authenticated users |
+| `Users can view own resources`             | Users can view resources they created               |
+| `Users can update own resources`           | Only creators can modify resources                  |
+| `Users can delete own resources`           | Only creators can delete resources                  |
+| `Authenticated users can create resources` | Any authenticated user can add resources            |
 
 #### Queries Table
-| Policy | Description |
-|--------|-------------|
-| `Users can view own queries` | Query history only visible to owner |
-| `Users can insert own queries` | Users can log their queries |
-| `Users can update own queries` | Users can add feedback to queries |
+
+| Policy                         | Description                         |
+| ------------------------------ | ----------------------------------- |
+| `Users can view own queries`   | Query history only visible to owner |
+| `Users can insert own queries` | Users can log their queries         |
+| `Users can update own queries` | Users can add feedback to queries   |
 
 ### Security Features
+
 - ✅ JWT token validation
 - ✅ Row Level Security (RLS) on all tables
 - ✅ Environment variables for secrets (no hardcoded keys)
@@ -220,11 +236,12 @@ RLS is enabled on all tables to ensure data security at the database level:
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 ### Tables
 
 **profiles**
+
 - `id` (UUID, PK) - Links to auth.users
 - `email` (TEXT, unique)
 - `full_name` (TEXT)
@@ -234,6 +251,7 @@ RLS is enabled on all tables to ensure data security at the database level:
 - `created_at`, `updated_at` (TIMESTAMP)
 
 **resources**
+
 - `id` (UUID, PK)
 - `title` (TEXT)
 - `description` (TEXT)
@@ -248,6 +266,7 @@ RLS is enabled on all tables to ensure data security at the database level:
 - `created_at`, `updated_at` (TIMESTAMP)
 
 **queries**
+
 - `id` (UUID, PK)
 - `user_id` (UUID, FK)
 - `query_text` (TEXT)
@@ -259,7 +278,7 @@ RLS is enabled on all tables to ensure data security at the database level:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 learn-with-jiji-backend/
@@ -292,7 +311,7 @@ learn-with-jiji-backend/
 
 ---
 
-## 🧪 Testing the API
+## Testing the API
 
 ### Using cURL
 
@@ -324,32 +343,38 @@ curl -X POST http://localhost:3000/api/ask-jiji \
 
 ---
 
-## 🔧 Improvement Ideas (Given More Time)
+## Improvement Ideas (Given More Time)
 
 1. **Real AI Integration**
+
    - Integrate with OpenAI/Claude API for actual response generation
    - Implement vector embeddings for semantic search
    - Add conversation context/memory
 
 2. **Advanced Search**
+
    - Implement full-text search with pgvector for semantic matching
    - Add search result ranking and relevance scoring
    - Enable faceted search and filters
 
 3. **Caching Layer**
+
    - Add Redis caching for frequent queries
    - Cache resource metadata to reduce DB calls
 
 4. **Rate Limiting**
+
    - Implement per-user rate limiting
    - Add request throttling for API protection
 
 5. **Analytics & Monitoring**
+
    - Add query analytics dashboard
    - Implement usage metrics tracking
    - Integrate APM tools (Sentry, DataDog)
 
 6. **Content Management**
+
    - Admin API for resource CRUD operations
    - Bulk upload support for resources
    - Content moderation workflow
@@ -360,13 +385,3 @@ curl -X POST http://localhost:3000/api/ask-jiji \
    - E2E API tests
 
 ---
-
-## 📄 License
-
-MIT License - VeidaLabs
-
----
-
-## 📧 Contact
-
-For questions or feedback: hello@veidalabs.com

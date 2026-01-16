@@ -1,7 +1,4 @@
-/**
- * Jiji Routes
- * Main API routes for the Learn with Jiji learning companion
- */
+
 
 const express = require('express');
 const router = express.Router();
@@ -11,41 +8,9 @@ const { optionalAuth, requireAuth } = require('../middleware/auth');
 const { askJijiValidation, feedbackValidation, resourceValidation, validate } = require('../middleware/validation');
 const { sendSuccess, sendError } = require('../utils/responseHelper');
 
-/**
- * POST /api/ask-jiji
- * Main endpoint for querying Jiji
- * 
- * Request body:
- * {
- *   "query": "Explain RAG",
- *   "sessionId": "uuid" (optional),
- *   "context": {} (optional)
- * }
- * 
- * Response:
- * {
- *   "success": true,
- *   "data": {
- *     "queryId": "uuid",
- *     "answer": {
- *       "text": "RAG explanation...",
- *       "generatedAt": "ISO timestamp"
- *     },
- *     "resources": {
- *       "presentations": [...],
- *       "videos": [...],
- *       "other": [...]
- *     },
- *     "metadata": {
- *       "resourceCount": 2,
- *       "processingTime": 1234567890
- *     }
- *   }
- * }
- */
 router.post(
   '/ask-jiji',
-  optionalAuth, // Auth is optional - allows both authenticated and anonymous queries
+  optionalAuth, 
   askJijiValidation,
   validate,
   async (req, res, next) => {
@@ -53,7 +18,6 @@ router.post(
       const { query, sessionId, context } = req.body;
       const userId = req.userId || null;
 
-      // Process the query through Jiji service
       const response = await jijiService.processQuery(query, userId);
 
       return sendSuccess(
@@ -68,10 +32,6 @@ router.post(
   }
 );
 
-/**
- * GET /api/resources/:resourceId
- * Get a specific resource by ID
- */
 router.get(
   '/resources/:resourceId',
   optionalAuth,
@@ -99,11 +59,7 @@ router.get(
   }
 );
 
-/**
- * POST /api/queries/:queryId/feedback
- * Submit feedback for a query response
- * Requires authentication
- */
+
 router.post(
   '/queries/:queryId/feedback',
   requireAuth,
@@ -137,10 +93,7 @@ router.post(
   }
 );
 
-/**
- * GET /api/health
- * Health check endpoint
- */
+
 router.get('/health', (req, res) => {
   return sendSuccess(
     res,

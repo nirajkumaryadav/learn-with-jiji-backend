@@ -1,7 +1,3 @@
-/**
- * Response Helper Utilities
- * Provides consistent API response formatting
- */
 
 /**
  * Send a successful response

@@ -1,6 +1,3 @@
-/**
- * Custom Error Classes for Learn with Jiji
- */
 
 class AppError extends Error {
   constructor(message, statusCode, code = 'INTERNAL_ERROR') {

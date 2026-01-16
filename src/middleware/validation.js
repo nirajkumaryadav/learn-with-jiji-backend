@@ -1,15 +1,9 @@
-/**
- * Request Validation Middleware
- * Defines validation rules for API endpoints
- */
 
 const { body, param, query, validationResult } = require('express-validator');
 const { QUERY_CONSTRAINTS } = require('../config/constants');
 const { sendError } = require('../utils/responseHelper');
 
-/**
- * Validation rules for the ask-jiji endpoint
- */
+
 const askJijiValidation = [
   body('query')
     .exists({ checkFalsy: true })
@@ -34,9 +28,6 @@ const askJijiValidation = [
     .withMessage('Context must be an object')
 ];
 
-/**
- * Validation rules for feedback endpoint
- */
 const feedbackValidation = [
   param('queryId')
     .isUUID(4)
@@ -49,19 +40,12 @@ const feedbackValidation = [
     .withMessage('Rating must be between 1 and 5')
 ];
 
-/**
- * Validation rules for resource endpoint
- */
 const resourceValidation = [
   param('resourceId')
     .isUUID(4)
     .withMessage('Resource ID must be a valid UUID')
 ];
 
-/**
- * Middleware to check validation results
- * Returns errors if validation fails
- */
 const validate = (req, res, next) => {
   const errors = validationResult(req);
   
